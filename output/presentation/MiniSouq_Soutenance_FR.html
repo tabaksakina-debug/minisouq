@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c2423">
+<title>MiniSouq | Présentation de soutenance</title>
+<style>
+:root{--bg:#0c2423;--panel:#102f2d;--panel2:#173b38;--mint:#67c8ba;--mint2:#a2e1d7;--gold:#e6c184;--cream:#f4f1e9;--muted:#b4c8c3;--red:#ff8f84;--line:#31534f;--white:#fff;--mono:Consolas,'Courier New',monospace;--sans:Arial,Helvetica,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#071716;color:var(--cream);font-family:var(--sans);overflow:hidden}button{font:inherit;color:inherit}.app{height:100dvh;display:grid;grid-template-rows:1fr 58px;place-items:center;padding:12px}.stage{position:relative;width:min(96vw,calc((100dvh - 82px)*1.7778));aspect-ratio:16/9;max-height:calc(100dvh - 82px);background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 28px 90px #0008}.slide{position:absolute;inset:0;padding:6.2% 7%;display:none;flex-direction:column;background:radial-gradient(ellipse at 100% 0%,#143b3850,transparent 42%),var(--bg)}.slide.active{display:flex}.slide:after{content:'';position:absolute;bottom:0;left:7%;width:86%;height:2px;background:linear-gradient(90deg,var(--mint),var(--gold),transparent)}.slide-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3.2%}.eyebrow{color:var(--mint);text-transform:uppercase;letter-spacing:.15em;font-size:clamp(10px,1.1vw,14px);font-weight:700}.counter{font:13px var(--mono);color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:clamp(46px,6.7vw,86px);line-height:.98;letter-spacing:-.055em}h2{font-size:clamp(30px,4vw,50px);line-height:1.06;letter-spacing:-.04em;max-width:95%;margin:0 0 2.4%}h3{font-size:clamp(17px,1.85vw,23px);color:var(--mint2);margin-bottom:1.3%}.sub{font-size:clamp(15px,1.65vw,21px);line-height:1.42;color:var(--muted);max-width:88%;margin-bottom:3%}.accent{color:var(--mint)}.gold{color:var(--gold)}.muted{color:var(--muted)}.small{font-size:clamp(12px,1.2vw,15px);color:var(--muted);line-height:1.42}.body{font-size:clamp(16px,1.75vw,22px);line-height:1.43}.tag{display:inline-flex;align-items:center;padding:7px 11px;border:1px solid var(--line);background:#122e2b;border-radius:999px;color:var(--mint2);font-size:clamp(11px,1.05vw,13px);font-weight:700}.chips{display:flex;gap:8px;flex-wrap:wrap}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2.4%;min-height:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8%}.panel{background:linear-gradient(155deg,#143330,#102725);border:1px solid var(--line);border-radius:14px;padding:3.4%;min-width:0}.panel p{font-size:clamp(14px,1.4vw,18px);line-height:1.4;color:var(--muted)}.panel h3{margin-bottom:8px}.panel ul{margin:0;padding-left:1.2em;color:var(--muted);font-size:clamp(14px,1.42vw,18px);line-height:1.46}.panel li{margin:.32em 0}.metric{font-size:clamp(29px,3.3vw,42px);color:var(--mint);font-weight:800;letter-spacing:-.04em}.metric-label{font-size:clamp(12px,1.2vw,15px);color:var(--muted);margin-top:4px}.status{display:inline-block;padding:5px 9px;border-radius:999px;font-size:clamp(10px,1vw,12px);font-weight:700}.ok{background:#16483f;color:#9ae0ca}.pending{background:#47381b;color:#f1d397}.later{background:#4b2b29;color:#ffb4a7}.rule{height:1px;background:var(--line);margin:2% 0}.flow{display:flex;align-items:stretch;gap:9px;margin:3% 0}.step{flex:1;min-width:0;border:1px solid #3f756e;background:#12322f;border-radius:11px;padding:13px 10px;text-align:center;color:var(--cream);font-size:clamp(12px,1.25vw,16px);font-weight:700}.arrow{display:grid;place-items:center;color:var(--gold);font-size:24px}.code{font:clamp(12px,1.35vw,17px)/1.5 var(--mono);white-space:pre-wrap;color:#d7eee9;background:#071d1c;border:1px solid #31534f;border-radius:12px;padding:3.5%;margin-top:2%;overflow:auto}.code .kw{color:var(--gold)}.code .fn{color:var(--mint)}.architecture{display:grid;grid-template-columns:1fr 42px 1fr 42px 1fr;align-items:center;gap:1%;margin:2% 0}.layer{border:1px solid #41746e;background:#11312e;border-radius:14px;padding:16px;text-align:center}.layer b{display:block;color:var(--mint2);font-size:clamp(15px,1.5vw,19px);margin-bottom:7px}.layer span{display:block;color:var(--muted);font-size:clamp(12px,1.15vw,15px);line-height:1.4}.connector{text-align:center;color:var(--gold);font-size:26px}.tree{font:clamp(12px,1.25vw,16px)/1.7 var(--mono);color:#d7eee9;background:#071d1c;border:1px solid var(--line);padding:17px 21px;border-radius:14px;white-space:pre}.data-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.data{padding:13px;border:1px solid var(--line);border-radius:11px;background:#112e2b}.data b{display:block;font:clamp(12px,1.15vw,15px) var(--mono);color:var(--gold);margin-bottom:6px}.data span{font-size:clamp(11px,1.1vw,14px);line-height:1.35;color:var(--muted)}.cover{justify-content:center;background:radial-gradient(circle at 84% 22%,#1b514a 0 12%,transparent 12.3%),radial-gradient(circle at 13% 82%,#956f3e 0 11%,transparent 11.3%),linear-gradient(128deg,#0b211f,#0e302d 64%,#183e38)}.cover .slide-top{position:absolute;top:7%;left:7%;right:7%}.cover h1{margin:0 0 2%}.cover .sub{font-size:clamp(19px,2.3vw,29px);color:#d8e4de;max-width:74%}.cover .accentline{width:72px;height:5px;border-radius:5px;background:var(--gold);margin:0 0 3.4%}.cover .chips{margin-top:2.5%}.cover .tiny{position:absolute;bottom:7%;left:7%;color:var(--muted);font-size:clamp(11px,1.05vw,13px)}.cover .art{position:absolute;right:8%;bottom:13%;width:28%;height:39%;border:1px solid #4b7770;border-radius:19px;background:linear-gradient(160deg,#183c38,#0a201e);transform:rotate(4deg);box-shadow:18px 22px 0 #071b1a80;display:flex;align-items:center;justify-content:center;font-size:clamp(42px,7vw,88px);color:var(--mint)}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:3%;align-items:stretch}.line-item{display:flex;gap:12px;align-items:flex-start;margin:10px 0;font-size:clamp(14px,1.45vw,18px);line-height:1.4}.dot{flex:0 0 10px;height:10px;border-radius:50%;background:var(--mint);margin-top:7px}.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.q{padding:13px 15px;border-left:3px solid var(--gold);background:#122e2b;border-radius:0 10px 10px 0}.q b{display:block;color:var(--cream);font-size:clamp(14px,1.35vw,17px);margin-bottom:5px}.q span{color:var(--muted);font-size:clamp(12px,1.15vw,15px);line-height:1.35}.notes{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:44%;overflow:auto;padding:18px 7%;background:#061615f4;border-top:1px solid var(--mint);display:none}.notes.open{display:block}.notes h3{font-size:15px;margin-bottom:7px}.notes p{font-size:clamp(13px,1.25vw,16px);line-height:1.45;color:#d7e8e3}.controls{width:min(96vw,calc((100dvh - 82px)*1.7778));display:flex;align-items:center;gap:11px;color:var(--muted)}.controls button{height:38px;min-width:40px;background:#12312e;border:1px solid var(--line);border-radius:10px;cursor:pointer}.controls button:hover{background:#1d4540;color:white}.progress{height:4px;background:#264440;flex:1;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width .25s}.counter-bottom{font:12px var(--mono);min-width:45px;text-align:center}.help{position:absolute;inset:0;z-index:10;background:#071716f2;display:none;place-items:center;padding:8%}.help.open{display:grid}.helpbox{max-width:680px;border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:28px}.helpbox h2{font-size:28px}.helpbox p{color:var(--muted);line-height:1.8}.key{font-family:var(--mono);padding:2px 7px;background:#071d1c;border:1px solid var(--line);border-radius:5px;color:var(--gold)}
+@media(max-width:800px){.app{padding:0;grid-template-rows:1fr 52px}.stage{width:100vw;height:calc(100dvh - 52px);max-height:none;aspect-ratio:auto;border-radius:0;border:0}.slide{padding:7% 6%}.slide h2{max-width:100%}.grid3,.data-grid{grid-template-columns:1fr 1fr}.architecture{grid-template-columns:1fr;gap:6px}.connector{transform:rotate(90deg);height:20px}.tree{font-size:11px;overflow:auto}.panel ul,.panel p{font-size:14px}.flow{gap:4px}.step{padding:9px 4px;font-size:11px}.arrow{font-size:16px}.controls{width:100%;padding:0 8px}.qgrid{grid-template-columns:1fr}.notes{max-height:50%}.cover .art{opacity:.35;right:7%;width:36%;height:32%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="stage" id="stage" aria-label="Présentation MiniSouq">
+
+<section class="slide cover active" data-title="MiniSouq">
+ <div class="slide-top"><span class="eyebrow">Projet de fin d’études · application Android</span><span class="counter">01 / 14</span></div>
+ <div class="accentline"></div><h1>Mini<span class="gold">Souq</span></h1>
+ <p class="sub">Conception et réalisation d’une boutique mobile avec Flutter et Firebase</p>
+ <div class="chips"><span class="tag">Catalogue</span><span class="tag">Panier & stock</span><span class="tag">Administration</span></div>
+ <p class="tiny">Présenté par : <strong>[Ton nom]</strong> · Encadrant : <strong>[Nom du professeur]</strong></p>
+ <div class="art" aria-hidden="true">MS</div>
+ <aside class="notes"><h3>À dire</h3><p>Bonjour. Je vais présenter MiniSouq, une application mobile de commerce électronique. Je vais expliquer le besoin, le cahier des charges, le fonctionnement côté client et administrateur, puis l’architecture et les choix techniques. Je terminerai par les résultats, les limites et les évolutions prévues.</p></aside>
+</section>
+
+<section class="slide" data-title="Contexte et objectif">
+ <div class="slide-top"><span class="eyebrow">01 · Cahier des charges</span><span class="counter">02 / 14</span></div>
+ <h2>Le besoin : gérer une petite boutique depuis un téléphone</h2>
+ <p class="sub">MiniSouq relie le catalogue, les commandes et le stock dans une seule application mobile.</p>
+ <div class="grid3">
+  <div class="panel"><h3>Pour le client</h3><p>Découvrir les articles, choisir une catégorie ou une taille, composer un panier et passer une commande.</p></div>
+  <div class="panel"><h3>Pour le vendeur</h3><p>Créer et modifier les produits, mettre à jour les stocks, traiter les commandes et consulter les ventes.</p></div>
+  <div class="panel"><h3>Objectif technique</h3><p>Créer une application Android claire avec authentification, données synchronisées et règles de stock cohérentes.</p></div>
+ </div>
+ <div class="rule"></div>
+ <div class="two-cols"><div><h3>Acteurs</h3><div class="line-item"><span class="dot"></span><span><b>Client authentifié</b><br><span class="muted">Achète, suit ses commandes et gère ses préférences.</span></span></div></div><div><h3>Administrateur</h3><div class="line-item"><span class="dot" style="background:var(--gold)"></span><span><b>Gère la boutique</b><br><span class="muted">Accède aux outils selon son rôle Firebase.</span></span></div></div></div>
+ <aside class="notes"><h3>À dire</h3><p>Le problème visé est simple : une petite boutique doit présenter ses produits et suivre ses ventes sans confondre les rôles. Le client utilise le catalogue et le panier. L’administrateur gère les produits et les commandes. L’application exige une authentification avant l’accès aux pages.</p></aside>
+</section>
+
+<section class="slide" data-title="Périmètre et exigences">
+ <div class="slide-top"><span class="eyebrow">02 · Cahier des charges</span><span class="counter">03 / 14</span></div>
+ <h2>Les exigences couvrent tout le parcours d’achat</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Fonctions principales</h3><ul><li>Créer un compte et se connecter par e-mail ou Google.</li><li>Consulter, rechercher, trier et filtrer les produits.</li><li>Gérer favoris, tailles, panier et quantités.</li><li>Commander à la livraison et consulter ses commandes.</li><li>Administrer les produits, les stocks et les commandes.</li><li>Afficher les interfaces en français, arabe ou anglais.</li></ul></div>
+  <div class="panel"><h3>Priorités de réalisation</h3><p><span class="status ok">Réalisé dans le code</span></p><p style="margin:10px 0"><span class="status pending">Configuration / validation requise</span></p><p><span class="status later">Évolution future</span></p><div class="rule"></div><p>Le cahier des charges du cours est une proposition. Cette présentation distingue la proposition initiale de l’état réel du projet.</p></div>
+ </div>
+ <p class="small" style="margin-top:3%">Exigences non actives actuellement : paiement CIB/Edahabia, coupons, notifications push, suivi GPS, édition complète du profil et administration dédiée des catégories.</p>
+ <aside class="notes"><h3>À dire</h3><p>J’ai séparé le cahier des charges en fonctions réellement présentes, fonctions qui nécessitent encore une configuration, et perspectives. Pour Google, j’ai activé le fournisseur dans Firebase, ajouté l’empreinte SHA-1 et installé le fichier google-services.json. J’ai ensuite testé la connexion avec succès sur Android. Le paiement en ligne reste à intégrer.</p></aside>
+</section>
+
+<section class="slide" data-title="Parcours client">
+ <div class="slide-top"><span class="eyebrow">03 · Fonctionnement client</span><span class="counter">04 / 14</span></div>
+ <h2>Le client choisit, vérifie, puis commande</h2>
+ <p class="sub">Le total du panier est recalculé à partir des lignes sélectionnées.</p>
+ <div class="flow"><div class="step">Connexion</div><span class="arrow">›</span><div class="step">Catalogue<br>catégories & recherche</div><span class="arrow">›</span><div class="step">Fiche produit<br>taille & avis</div><span class="arrow">›</span><div class="step">Panier<br>quantités & retrait ciblé</div><span class="arrow">›</span><div class="step">Livraison<br>paiement à la livraison</div></div>
+ <div class="grid3" style="margin-top:2%">
+  <div class="panel"><div class="metric">20</div><div class="metric-label">produits par chargement côté catalogue</div></div>
+  <div class="panel"><div class="metric">Stock</div><div class="metric-label">limite la quantité dans le panier et à la commande</div></div>
+  <div class="panel"><div class="metric">DZD</div><div class="metric-label">prix stockés en entier et formatés pour l’affichage</div></div>
+ </div>
+ <p class="small" style="margin-top:2%">Panier : Hive en local, avec une copie Firestore synchronisée lorsque le réseau est disponible.</p>
+ <aside class="notes"><h3>À dire</h3><p>Je commence le parcours dans l’accueil, puis j’ouvre une catégorie et une fiche produit. Pour les vêtements, le client peut choisir une taille. Au panier, il peut retirer une seule ligne avec la corbeille ou le glissement. À la commande, il saisit ville, adresse et téléphone. Le paiement opérationnel est à la livraison.</p></aside>
+</section>
+
+<section class="slide" data-title="Parcours administrateur">
+ <div class="slide-top"><span class="eyebrow">04 · Administration</span><span class="counter">05 / 14</span></div>
+ <h2>L’administrateur pilote les produits et les commandes</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Produits</h3><ul><li>Ajouter et modifier un produit.</li><li>Définir prix, catégorie, stock et tailles.</li><li>Ajouter une photo depuis caméra ou galerie.</li><li>Masquer ou rendre visible un article.</li><li>Supprimer après confirmation.</li></ul></div>
+  <div class="panel"><h3>Commandes et ventes</h3><ul><li>Voir les commandes dans l’espace admin.</li><li>Avancer leur statut selon le cycle défini.</li><li>Consulter chiffre d’affaires, commandes, panier moyen.</li><li>Identifier les produits les plus vendus.</li><li>Annuler certaines commandes et restituer le stock.</li></ul></div>
+ </div>
+ <div class="flow"><div class="step">En attente</div><span class="arrow">→</span><div class="step">Confirmée</div><span class="arrow">→</span><div class="step">Expédiée</div><span class="arrow">→</span><div class="step">Livrée</div></div>
+ <p class="small">Les commandes annulées sont exclues du calcul du chiffre d’affaires. La navigation admin affiche aussi l’onglet Ventes.</p>
+ <aside class="notes"><h3>À dire</h3><p>Pour démontrer la partie admin, j’ouvre l’espace admin, puis je montre la gestion d’un produit, le stock et l’écran des commandes. Le tableau des ventes est calculé depuis les commandes enregistrées. Ce menu est réservé à l’administrateur, et les règles Firestore doivent aussi contrôler les autorisations.</p></aside>
+</section>
+
+<section class="slide" data-title="Architecture générale">
+ <div class="slide-top"><span class="eyebrow">05 · Architecture du code</span><span class="counter">06 / 14</span></div>
+ <h2>Une séparation entre interface, logique et données</h2>
+ <div class="architecture">
+  <div class="layer"><b>Interface Flutter</b><span>Pages, widgets, formulaires et navigation</span></div><div class="connector">→</div>
+  <div class="layer"><b>Cubit / Bloc</b><span>État : chargement, prêt, erreur, actions</span></div><div class="connector">→</div>
+  <div class="layer"><b>Repositories</b><span>Accès Firestore, Storage et stockage local</span></div>
+ </div>
+ <div class="grid2" style="margin-top:2%">
+  <div class="panel"><h3>Pourquoi cette séparation ?</h3><p>L’écran appelle une action du Cubit. Le Cubit orchestre les règles puis délègue les lectures et écritures au repository. Le nouvel état reconstruit l’interface.</p></div>
+  <div class="panel"><h3>Exemple concret</h3><p>CheckoutPage → OrdersCubit → OrderRepository.placeOrder() → transaction Firestore → état et confirmation.</p></div>
+ </div>
+ <p class="small" style="margin-top:2%">Gestion d’état : flutter_bloc et Cubit · modèles : Equatable · navigation : go_router et routes applicatives.</p>
+ <aside class="notes"><h3>À dire</h3><p>Je peux expliquer l’architecture avec le panier ou une commande. La page ne fait pas directement les calculs métiers. Le Cubit expose l’état, puis le repository communique avec Firebase ou le stockage local. Cette organisation facilite la maintenance et permet de tester une partie de la logique avec un dépôt simulé.</p></aside>
+</section>
+
+<section class="slide" data-title="Organisation des fichiers">
+ <div class="slide-top"><span class="eyebrow">06 · Architecture du code</span><span class="counter">07 / 14</span></div>
+ <h2>Le code est organisé par fonctionnalité</h2>
+ <div class="grid2" style="grid-template-columns:1.05fr .95fr">
+  <pre class="tree">lib/
+├── main.dart
+├── core/
+│   ├── app_theme.dart
+│   ├── app_localizations.dart
+│   └── validators.dart
+├── features/
+│   ├── auth/
+│   ├── catalog/
+│   ├── cart/
+│   ├── orders/
+│   ├── admin/
+│   ├── profile/
+│   ├── reviews/
+│   └── connectivity/
+└── shared/
+    ├── app_routes.dart
+    ├── product_image.dart
+    └── brand.dart</pre>
+  <div class="panel"><h3>Rôle des dossiers</h3><p><b class="accent">core</b> : thème, langues, format et validations.</p><p style="margin-top:10px"><b class="accent">features</b> : pages, Cubits, modèles et repositories propres à chaque module.</p><p style="margin-top:10px"><b class="accent">shared</b> : éléments réutilisés entre plusieurs écrans.</p><div class="rule"></div><p><b class="gold">main.dart</b> initialise Firebase, Hive, préférences et fournisseurs globaux.</p></div>
+ </div>
+ <aside class="notes"><h3>À dire</h3><p>La structure est organisée par modules fonctionnels plutôt que par un seul gros écran. Par exemple, le catalogue contient ses modèles et accès aux données. Les fonctionnalités partagées se trouvent dans shared. main.dart prépare les services avant de lancer l’application.</p></aside>
+</section>
+
+<section class="slide" data-title="Modèle de données">
+ <div class="slide-top"><span class="eyebrow">07 · Données</span><span class="counter">08 / 14</span></div>
+ <h2>Firestore stocke le catalogue et les commandes</h2>
+ <div class="data-grid">
+  <div class="data"><b>users/{uid}</b><span>displayName, e-mail, rôle. Le rôle distingue client et admin.</span></div>
+  <div class="data"><b>categories/{id}</b><span>Nom, traduction arabe, ordre d’affichage et visibilité.</span></div>
+  <div class="data"><b>products/{id}</b><span>Titre, prix, catégorie, images, stock, tailles, visibilité et avis.</span></div>
+  <div class="data"><b>products/{id}/reviews/{uid}</b><span>Une fiche d’avis associée au compte client.</span></div>
+  <div class="data"><b>orders/{id}</b><span>Client, articles copiés, total, adresse, téléphone, statut et mode de paiement.</span></div>
+  <div class="data"><b>carts/{uid}/items/{id}</b><span>Copie distante du panier. Hive sert de sauvegarde locale.</span></div>
+ </div>
+ <div class="callout" style="margin-top:2.5%;padding:15px 18px;border-left:3px solid var(--gold);background:#3b321f;border-radius:9px;color:#f5e5c4;font-size:clamp(13px,1.3vw,17px)"><b>Historique fiable :</b> chaque commande copie les informations utiles de l’article, comme son titre et son prix au moment de l’achat.</div>
+ <aside class="notes"><h3>À dire</h3><p>Firestore organise les données en collections de documents. Les sous-collections de reviews sont sous le produit. Les commandes gardent un instantané des lignes, ce qui permet à l’historique d’afficher les informations au moment de l’achat même si le catalogue change ensuite. Le prix est stocké en entier, puis formaté en DZD.</p></aside>
+</section>
+
+<section class="slide" data-title="Logique du stock">
+ <div class="slide-top"><span class="eyebrow">08 · Exemple de code à expliquer</span><span class="counter">09 / 14</span></div>
+ <h2>Une transaction vérifie et diminue le stock</h2>
+ <div class="grid2" style="grid-template-columns:1.12fr .88fr">
+  <div class="code"><span class="kw">await</span> db.runTransaction((tx) <span class="kw">async</span> {
+  product = <span class="kw">await</span> tx.get(productRef)
+  <span class="kw">if</span> (product.stock &lt; qty) {
+    <span class="kw">throw</span> OutOfStockException()
+  }
+  tx.update(productRef, {
+    'stock': product.stock - qty
+  })
+  tx.set(orderRef, orderData)
+})</div>
+  <div class="panel"><h3>Ce que fait le vrai code</h3><ul><li>Relit les produits dans Firestore.</li><li>Vérifie que chaque produit existe et reste actif.</li><li>Compare le stock avec la quantité totale demandée.</li><li>Utilise le prix relu depuis le catalogue.</li><li>Écrit les nouveaux stocks et la commande ensemble.</li></ul></div>
+ </div>
+ <p class="small" style="margin-top:2%">Fichier réel : <code>lib/features/orders/order_repository.dart</code> · méthode <code>placeOrder()</code>. L’extrait ci-dessus est un pseudo-code pédagogique, pas une copie littérale.</p>
+ <aside class="notes"><h3>Question probable : que se passe-t-il si deux clients commandent la dernière unité ?</h3><p>Firestore exécute la transaction sur les documents du produit. Si un document change pendant la transaction, Firebase peut la relancer. Le deuxième achat relit le stock à jour et échoue si la quantité est insuffisante. Le stock ne doit donc pas devenir négatif. La règle importante est la transaction, pas seulement le bouton « ajouter » à l’écran.</p></aside>
+</section>
+
+<section class="slide" data-title="Sécurité et hors ligne">
+ <div class="slide-top"><span class="eyebrow">09 · Sécurité et fiabilité</span><span class="counter">10 / 14</span></div>
+ <h2>Les rôles et la propriété des données sont contrôlés</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Mesures en place</h3><ul><li>Firebase Authentication gère les sessions.</li><li>Les règles Firestore contrôlent l’accès selon uid et rôle.</li><li>Le client ne peut pas modifier son rôle lui-même.</li><li>Les opérations d’administration sont réservées à l’admin.</li><li>La photo du produit est stockée dans Firebase Storage.</li></ul></div>
+  <div class="panel"><h3>Comportement hors ligne</h3><ul><li>Le panier reste disponible sur l’appareil avec Hive.</li><li>Les données déjà en cache peuvent s’afficher.</li><li>Un bandeau informe que certaines actions sont indisponibles.</li><li>Une commande nécessite le réseau pour vérifier le stock.</li></ul></div>
+ </div>
+ <div class="callout" style="margin-top:2.5%;padding:14px 18px;border-left:3px solid var(--red);background:#402927;border-radius:9px;color:#ffe2db;font-size:clamp(13px,1.25vw,16px)"><b>Limite à expliquer honnêtement :</b> avant une vraie mise en production, renforcer les validations serveur des commandes et faire tester les règles Firestore. Ne jamais intégrer les clés secrètes d’un prestataire bancaire dans l’APK.</div>
+ <aside class="notes"><h3>À dire</h3><p>Firebase Rules apportent un premier contrôle basé sur l’utilisateur connecté et son rôle. Il faut aussi tester les cas autorisés et refusés avec le vrai projet Firebase. Une application mobile s’exécute sur l’appareil du client, donc une validation importante ne doit pas reposer uniquement sur le client. Les paiements nécessiteraient un serveur et un prestataire externe.</p></aside>
+</section>
+
+<section class="slide" data-title="Résultats et limites">
+ <div class="slide-top"><span class="eyebrow">10 · Résultats</span><span class="counter">11 / 14</span></div>
+ <h2>Le code couvre déjà le cœur du commerce mobile</h2>
+ <div class="grid3">
+  <div class="panel"><span class="status ok">Dans le code</span><h3 style="margin-top:12px">Parcours client</h3><p>Authentification, catalogue, tailles, favoris, panier, commandes et avis.</p></div>
+  <div class="panel"><span class="status ok">Dans le code</span><h3 style="margin-top:12px">Stock et admin</h3><p>Limites de quantité, transaction de commande, gestion de produits et états de commande.</p></div>
+  <div class="panel"><span class="status ok">Dans le code</span><h3 style="margin-top:12px">Préférences</h3><p>Français, arabe, anglais, thèmes clair/sombre et initiale si la photo manque.</p></div>
+ </div>
+ <div class="rule"></div>
+ <div class="two-cols"><div><h3>Évolutions prévues</h3><p class="body muted">CIB / Edahabia sécurisés, coupons, notifications, suivi de livraison, profil éditable et gestion des catégories.</p></div><div><h3>Preuves à montrer</h3><p class="body muted">APK récent sur émulateur, panier multi-articles, stock avant/après commande, espace admin et captures de tests.</p></div></div>
+ <p class="small" style="margin-top:2.5%">Le dépôt contient des tests automatisés. N’annonce un résultat de test ou une compilation réussie qu’après l’avoir exécuté sur la version exacte présentée.</p>
+ <aside class="notes"><h3>À dire</h3><p>Les résultats que je peux montrer sont les fonctionnalités présentes dans le code et dans l’APK que j’ai préparé. Je ne dois pas inventer un taux de réussite ni dire que tous les tests passent si je ne les ai pas exécutés aujourd’hui. Les paiements en ligne et les autres évolutions restent clairement identifiés.</p></aside>
+</section>
+
+<section class="slide" data-title="Démonstration en direct">
+ <div class="slide-top"><span class="eyebrow">11 · Démonstration chronométrée</span><span class="counter">12 / 14</span></div>
+ <h2>Un parcours simple pour montrer le produit</h2>
+ <div class="grid2">
+  <div class="panel"><h3>Client · 90 secondes</h3><div class="line-item"><span class="dot"></span><span>Ouvrir une catégorie et rechercher un article.</span></div><div class="line-item"><span class="dot"></span><span>Ouvrir une fiche, choisir une taille si proposée.</span></div><div class="line-item"><span class="dot"></span><span>Ajouter deux articles au panier.</span></div><div class="line-item"><span class="dot"></span><span>Supprimer un seul article avec sa corbeille.</span></div><div class="line-item"><span class="dot"></span><span>Montrer les coordonnées de livraison et paiement à la livraison.</span></div></div>
+  <div class="panel"><h3>Admin · 60 secondes</h3><div class="line-item"><span class="dot" style="background:var(--gold)"></span><span>Afficher stock et produit dans l’espace admin.</span></div><div class="line-item"><span class="dot" style="background:var(--gold)"></span><span>Montrer les commandes et leurs statuts.</span></div><div class="line-item"><span class="dot" style="background:var(--gold)"></span><span>Ouvrir le tableau de ventes.</span></div><div class="rule"></div><p>Si le réseau ou Firebase ralentit, utiliser des captures d’écran et expliquer le même parcours.</p></div>
+ </div>
+ <aside class="notes"><h3>À faire avant de commencer</h3><p>Vérifie que l’émulateur est déjà ouvert, que l’utilisateur admin peut se connecter et que les données chargent. Si l’application ne répond pas, ne perds pas de temps : passe aux captures d’écran préparées et explique le scénario. Ne manipule pas des clés secrètes pendant la soutenance.</p></aside>
+</section>
+
+<section class="slide" data-title="Questions du jury">
+ <div class="slide-top"><span class="eyebrow">12 · Préparation aux questions</span><span class="counter">13 / 14</span></div>
+ <h2>Réponses courtes aux questions probables</h2>
+ <div class="qgrid">
+  <div class="q"><b>Pourquoi Flutter ?</b><span>Une base de code Dart permet de construire une interface mobile Android avec des composants réutilisables.</span></div>
+  <div class="q"><b>Pourquoi Firebase ?</b><span>Le projet utilise Authentication, Firestore et Storage sans devoir héberger immédiatement son propre serveur.</span></div>
+  <div class="q"><b>À quoi sert Cubit ?</b><span>Il sépare l’état et les actions de l’écran. L’interface se met à jour quand le Cubit émet un nouvel état.</span></div>
+  <div class="q"><b>Comment éviter la rupture de stock ?</b><span>Le panier limite les quantités, puis la transaction Firestore revérifie le stock au moment de la commande.</span></div>
+  <div class="q"><b>Comment l’admin est protégé ?</b><span>Le rôle est lié au profil Firebase et les règles Firestore contrôlent les écritures sensibles.</span></div>
+  <div class="q"><b>Pourquoi pas de carte bancaire ?</b><span>Il faut un compte marchand et une passerelle autorisée. L’app ne collecte pas les numéros de carte.</span></div>
+  <div class="q"><b>Qu’est-ce qui reste à faire ?</b><span>Validation serveur renforcée, tests finaux et fonctions futures comme paiement, coupons ou notifications.</span></div>
+  <div class="q"><b>Comment présenter les tests ?</b><span>Montrer uniquement les résultats obtenus après exécution sur cette version du code.</span></div>
+ </div>
+ <aside class="notes"><h3>Conseil de réponse</h3><p>Réponds d’abord en une phrase, puis cite un fichier ou un exemple du parcours. Si une fonction n’existe pas encore, dis-le clairement et explique comment tu la réaliserais. C’est plus solide que de prétendre qu’elle est terminée.</p></aside>
+</section>
+
+<section class="slide" data-title="Conclusion">
+ <div class="slide-top"><span class="eyebrow">13 · Conclusion</span><span class="counter">14 / 14</span></div>
+ <h2>MiniSouq relie catalogue, commande et stock</h2>
+ <p class="sub">L’application met en place un parcours mobile client et des outils de gestion pour l’administrateur, avec Firebase comme backend.</p>
+ <div class="flow"><div class="step">Besoin boutique</div><span class="arrow">›</span><div class="step">Application Flutter</div><span class="arrow">›</span><div class="step">Données Firebase</div><span class="arrow">›</span><div class="step">Commande suivie</div></div>
+ <div class="panel" style="margin-top:3%;max-width:750px"><h3>Message final</h3><p class="body">« Le cœur du projet fonctionne autour du catalogue, du panier, du stock et de l’administration. J’ai aussi identifié clairement les limites actuelles et les étapes nécessaires avant d’ajouter un paiement en ligne réel. »</p></div>
+ <p class="small" style="margin-top:auto;padding-top:3%">Merci pour votre attention · Questions ?</p>
+ <aside class="notes"><h3>À dire</h3><p>Pour conclure, MiniSouq propose les fonctions essentielles d’une petite boutique mobile et structure le code en modules. La priorité suivante est de renforcer la validation côté serveur, exécuter la recette complète et intégrer un prestataire de paiement seulement après les autorisations et la configuration nécessaires. Merci, je suis prêt à répondre à vos questions.</p></aside>
+</section>
+
+<div class="help" id="help"><div class="helpbox"><h2>Commandes</h2><p><span class="key">←</span> <span class="key">→</span> ou <span class="key">Espace</span> : changer de diapositive<br><span class="key">N</span> : afficher les notes du présentateur<br><span class="key">F</span> : plein écran<br><span class="key">?</span> : aide<br><span class="key">Home</span> / <span class="key">End</span> : début / fin<br><span class="key">Esc</span> : fermer l’aide ou les notes</p><button onclick="toggleHelp(false)">Reprendre</button></div></div>
+<div class="notes" id="globalNotes"><h3>Notes du présentateur</h3><p id="noteText"></p></div>
+</div>
+<nav class="controls" aria-label="Navigation de présentation">
+ <button id="prev" title="Précédent (←)" aria-label="Diapositive précédente">‹</button>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <span class="counter-bottom" id="count">1 / 14</span>
+ <button id="notesBtn" title="Notes (N)" aria-label="Afficher les notes">N</button>
+ <button id="helpBtn" title="Aide (?)" aria-label="Aide">?</button>
+ <button id="fullBtn" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+ <button id="next" title="Suivant (→)" aria-label="Diapositive suivante">›</button>
+</nav>
+</main>
+<script>
+(()=>{
+ const slides=[...document.querySelectorAll('.slide')], count=document.getElementById('count'),bar=document.getElementById('bar'),notes=document.getElementById('globalNotes'),noteText=document.getElementById('noteText'),help=document.getElementById('help');
+ let index=0;
+ function setSlide(n){index=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,i)=>s.classList.toggle('active',i===index));count.textContent=`${index+1} / ${slides.length}`;bar.style.width=`${((index+1)/slides.length)*100}%`;noteText.textContent=slides[index].querySelector('.notes p')?.textContent||'Pas de notes pour cette diapositive.';document.title=`${slides[index].dataset.title} | MiniSouq`;}
+ function toggleNotes(force){notes.classList.toggle('open',force??!notes.classList.contains('open'));}
+ function toggleHelp(force){help.classList.toggle('open',force??!help.classList.contains('open'));}
+ document.getElementById('prev').onclick=()=>setSlide(index-1);document.getElementById('next').onclick=()=>setSlide(index+1);document.getElementById('notesBtn').onclick=()=>toggleNotes();document.getElementById('helpBtn').onclick=()=>toggleHelp(true);help.addEventListener('click',e=>{if(e.target===help)toggleHelp(false)});
+ document.getElementById('fullBtn').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.getElementById('stage').requestFullscreen?.();
+ document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();setSlide(index+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();setSlide(index-1)}else if(e.key==='Home')setSlide(0);else if(e.key==='End')setSlide(slides.length-1);else if(e.key.toLowerCase()==='n')toggleNotes();else if(e.key.toLowerCase()==='f')document.fullscreenElement?document.exitFullscreen():document.getElementById('stage').requestFullscreen?.();else if(e.key==='?'||e.key==='/')toggleHelp(true);else if(e.key==='Escape'){toggleHelp(false);toggleNotes(false)}});
+ let touchX=0;document.getElementById('stage').addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});document.getElementById('stage').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-touchX;if(Math.abs(d)>60)setSlide(index+(d<0?1:-1))},{passive:true});setSlide(0);
+})();
+</script>
+</body>
+</html>

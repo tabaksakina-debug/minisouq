@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiniSouq — Cahier des charges actualisé</title>
+<style>
+  :root { --navy:#14213d; --teal:#0f766e; --mint:#e3f3f0; --orange:#f26b4f; --gold:#edb645; --ink:#202a36; --muted:#596879; --line:#d9e1e3; --paper:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; color:var(--ink); background:#edf1f1; font:10.2pt/1.46 "Segoe UI",Arial,sans-serif; }
+  .page { width:210mm; min-height:297mm; margin:12px auto; padding:16mm 17mm 15mm; background:var(--paper); position:relative; page-break-after:always; break-after:page; }
+  .page:last-child { page-break-after:auto; break-after:auto; }
+  h1,h2,h3,p { margin-top:0; }
+  h1 { color:var(--navy); font-size:26pt; line-height:1.12; margin:0 0 8mm; }
+  h2 { color:var(--navy); font-size:18pt; margin:0 0 5mm; padding-bottom:2.5mm; border-bottom:2px solid var(--teal); }
+  h3 { color:var(--teal); font-size:12pt; margin:5mm 0 2mm; }
+  p { margin:0 0 3mm; }
+  ul,ol { margin:1.5mm 0 3.5mm; padding-left:6mm; }
+  li { margin:0 0 1.2mm; }
+  .eyebrow { color:var(--orange); font-size:9pt; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+  .cover { background:linear-gradient(150deg,#111c39 0%,#15294a 58%,#0f5554 100%); color:#f4f7fa; display:flex; flex-direction:column; justify-content:center; }
+  .cover:before { content:""; position:absolute; right:-25mm; top:-28mm; width:105mm; height:105mm; border-radius:50%; background:#0f766e; opacity:.75; }
+  .cover:after { content:""; position:absolute; left:-32mm; top:65mm; width:78mm; height:78mm; border-radius:50%; background:var(--orange); opacity:.9; }
+  .cover > * { position:relative; z-index:1; }
+  .cover .eyebrow { color:#ffc84e; border:1px solid #ffc84e; border-radius:20px; padding:2mm 4mm; width:max-content; margin-bottom:26mm; }
+  .cover h1 { color:#fff; font-size:42pt; margin-bottom:3mm; }
+  .cover h1 span { color:var(--orange); }
+  .cover .subtitle { font-size:18pt; color:#d6e1f5; margin-bottom:9mm; }
+  .cover .summary { max-width:145mm; color:#e6ebf4; font-size:12pt; }
+  .cover-grid { margin-top:42mm; display:grid; grid-template-columns:1fr 1fr; gap:5mm 14mm; border-top:1px solid #60718b; padding-top:7mm; }
+  .cover-grid small { display:block; color:#ffc84e; font-size:8pt; letter-spacing:1.2px; text-transform:uppercase; margin-bottom:1mm; }
+  .cover-note { border-left:3px solid var(--orange); padding:2mm 4mm; margin-top:8mm; font-size:8.5pt; color:#dce5f3; }
+  .footer { position:absolute; bottom:7mm; left:17mm; right:17mm; border-top:1px solid var(--line); padding-top:2mm; color:#73808c; font-size:8pt; display:flex; justify-content:space-between; }
+  .cover .footer { border-color:#62748b; color:#cbd4e2; }
+  .lead { font-size:13pt; color:var(--muted); }
+  .callout { background:#fff0ec; border-left:4px solid var(--orange); border-radius:3mm; padding:4mm 5mm; margin:4mm 0; }
+  .callout.info { background:var(--mint); border-color:var(--teal); }
+  .callout.warn { background:#fff5dc; border-color:var(--gold); }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:4mm 0; }
+  .card { border:1px solid var(--line); border-radius:3mm; padding:4mm; background:#fff; }
+  .card strong { color:var(--teal); display:block; font-size:13pt; }
+  .card span { display:block; color:var(--muted); font-size:8.5pt; }
+  table { width:100%; border-collapse:collapse; margin:2mm 0 4mm; font-size:8.7pt; }
+  th { color:white; background:var(--navy); text-align:left; padding:2.5mm 2mm; }
+  td { border:1px solid var(--line); padding:2mm; vertical-align:top; }
+  tr:nth-child(even) td { background:#f6f8f7; }
+  .status { font-size:8pt; font-weight:700; border-radius:10px; padding:1mm 2mm; white-space:nowrap; display:inline-block; }
+  .done { color:#075e49; background:#d8f0e6; }
+  .partial { color:#815600; background:#fff0c6; }
+  .planned { color:#834137; background:#ffe1d9; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:4mm; }
+  .box { border:1px solid var(--line); border-radius:3mm; padding:4mm; }
+  .box h3 { margin-top:0; }
+  .flow { display:flex; align-items:stretch; gap:2mm; margin:4mm 0; }
+  .step { flex:1; border:1px solid #8bbdb7; border-radius:3mm; padding:3mm 2mm; text-align:center; background:#f0f8f6; font-weight:650; font-size:8.5pt; }
+  .arrow { align-self:center; color:var(--orange); font-weight:800; }
+  .mono { font-family:Consolas,"Courier New",monospace; font-size:8.7pt; color:#173e59; background:#eef3f6; padding:.4mm 1mm; border-radius:1mm; }
+  .small { font-size:8.7pt; color:var(--muted); }
+  .pill { display:inline-block; background:var(--mint); color:#075e58; border-radius:10px; padding:1mm 2mm; margin:0 1mm 1mm 0; font-size:8pt; font-weight:700; }
+  .presentation { background:#f7f8fa; border:1px solid var(--line); border-radius:3mm; padding:4mm 5mm; }
+  .presentation ol { margin-bottom:0; }
+  @page { size:A4; margin:0; }
+  @media print { body { background:#fff; } .page { margin:0; box-shadow:none; } }
+  @media screen { .page { box-shadow:0 2px 18px #1a2a3a22; } }
+</style>
+</head>
+<body>
+<section class="page cover">
+  <div class="eyebrow">Dossier de projet — version actualisée</div>
+  <h1>Mini<span>Souq</span></h1>
+  <div class="subtitle">Cahier des charges et état réel de l’application</div>
+  <p class="summary">Application mobile de commerce électronique développée avec Flutter et Firebase. Ce document transforme la proposition technique du cours en une description fidèle aux fonctions présentes dans le code source du projet.</p>
+  <div class="cover-grid">
+    <div><small>Type de projet</small>Projet de fin d’études — application Android</div>
+    <div><small>Version du document</small>1.0 — 20 décembre 2026</div>
+    <div><small>Technologies</small>Flutter · Dart · Firebase</div>
+    <div><small>Étudiant / Encadrant</small>À compléter</div>
+  </div>
+  <div class="cover-note">État établi par inspection du code du projet. Les fonctions décrites comme présentes n’ont pas toutes été vérifiées sur un appareil dans le cadre de ce document. Les paiements CIB et Edahabia ne sont pas activés.</div>
+  <div class="footer"><span>MiniSouq · Cahier des charges actualisé</span><span>20 décembre 2026</span></div>
+</section>
+
+<section class="page">
+  <h2>1. Résumé du projet</h2>
+  <p class="lead">MiniSouq est une boutique mobile où un client peut parcourir des produits, gérer un panier, passer une commande avec paiement à la livraison et suivre son statut. Un administrateur gère les produits, les commandes et les ventes.</p>
+  <div class="callout info"><strong>À propos des documents du professeur.</strong> Les éditions anglaise et arabe fournies sont présentées comme une proposition technique virtuelle : elles contiennent des fonctionnalités suggérées, des règles et des tests prévus. Le présent dossier les actualise en séparant les fonctionnalités réellement présentes dans le code des idées qui restent à réaliser.</div>
+  <div class="cards">
+    <div class="card"><strong>2 rôles</strong><span>Client et administrateur authentifiés</span></div>
+    <div class="card"><strong>3 langues</strong><span>Français, arabe et anglais</span></div>
+    <div class="card"><strong>Android</strong><span>Application Flutter avec Firebase</span></div>
+  </div>
+  <h3>Objectif général</h3>
+  <p>Concevoir et réaliser une application de vente en ligne simple, adaptée à une petite boutique : découverte du catalogue, sélection d’articles, commande, suivi du stock et gestion de la boutique par un administrateur.</p>
+  <h3>Objectifs spécifiques</h3>
+  <ul>
+    <li>Afficher un catalogue classé par catégories, avec recherche, tri et détails produit.</li>
+    <li>Permettre au client de gérer ses favoris, son panier et ses commandes.</li>
+    <li>Empêcher l’ajout et la vente d’une quantité supérieure au stock disponible.</li>
+    <li>Donner à l’administrateur des outils pour gérer les produits, les commandes et les indicateurs de vente.</li>
+    <li>Proposer des réglages de thème et de langue adaptés aux utilisateurs.</li>
+  </ul>
+  <h3>Périmètre actuel</h3>
+  <table><thead><tr><th>Inclus dans l’application</th><th>Hors périmètre / à développer</th></tr></thead><tbody>
+    <tr><td>Catalogue, catégories, recherche, détail, tailles et avis</td><td>Passerelle de paiement en ligne réellement connectée</td></tr>
+    <tr><td>Panier local et copie Firestore, commande à la livraison</td><td>Suivi GPS et carte de livraison en temps réel</td></tr>
+    <tr><td>Gestion admin des produits, commandes et ventes</td><td>Coupons, notifications push et gestion complète des catégories</td></tr>
+    <tr><td>Réglages de langue et de thème, profil et avatar de secours</td><td>Modification complète du profil et des coordonnées de livraison enregistrées</td></tr>
+  </tbody></table>
+  <div class="footer"><span>MiniSouq · Résumé et périmètre</span><span>2</span></div>
+</section>
+
+<section class="page">
+  <h2>2. Utilisateurs et cas d’utilisation</h2>
+  <table><thead><tr><th>Acteur</th><th>Accès</th><th>Objectifs principaux</th></tr></thead><tbody>
+    <tr><td><strong>Visiteur non connecté</strong></td><td>Non pris en charge comme mode distinct : l’application demande une authentification.</td><td>Créer un compte ou se connecter.</td></tr>
+    <tr><td><strong>Client</strong></td><td>Catalogue, favoris, panier, commande, avis, profil.</td><td>Trouver un article, commander, consulter ses commandes.</td></tr>
+    <tr><td><strong>Administrateur</strong></td><td>Fonctions client et espace d’administration.</td><td>Mettre à jour produits et stock, traiter les commandes, consulter les ventes.</td></tr>
+  </tbody></table>
+  <h3>Cas d’utilisation couverts</h3>
+  <table><thead><tr><th>ID</th><th>Action</th><th>Résultat attendu</th></tr></thead><tbody>
+    <tr><td>UC-01</td><td>Créer un compte / se connecter</td><td>Session authentifiée avec rôle client ou admin selon le profil.</td></tr>
+    <tr><td>UC-02</td><td>Parcourir, rechercher et trier le catalogue</td><td>Liste filtrée de produits actifs avec accès aux détails.</td></tr>
+    <tr><td>UC-03</td><td>Ajouter au panier, changer quantité ou supprimer un article</td><td>Panier mis à jour sans dépasser le stock disponible.</td></tr>
+    <tr><td>UC-04</td><td>Confirmer une commande à la livraison</td><td>Commande enregistrée, stock diminué, panier vidé après succès.</td></tr>
+    <tr><td>UC-05</td><td>Consulter / annuler une commande</td><td>Le client peut annuler une commande encore en attente.</td></tr>
+    <tr><td>UC-06</td><td>Gérer les produits en tant qu’admin</td><td>Créer, modifier, masquer ou supprimer un produit.</td></tr>
+    <tr><td>UC-07</td><td>Traiter les commandes et consulter les ventes</td><td>Statut mis à jour et indicateurs recalculés depuis les commandes.</td></tr>
+    <tr><td>UC-08</td><td>Choisir la langue et le thème</td><td>Préférences conservées localement.</td></tr>
+  </tbody></table>
+  <h3>Parcours principal d’achat</h3>
+  <div class="flow"><div class="step">Connexion</div><div class="arrow">›</div><div class="step">Catalogue / catégorie</div><div class="arrow">›</div><div class="step">Détail / taille</div><div class="arrow">›</div><div class="step">Panier</div><div class="arrow">›</div><div class="step">Livraison + paiement</div><div class="arrow">›</div><div class="step">Confirmation</div></div>
+  <p class="small">Le client saisit sa ville, son adresse et son téléphone au moment de la commande. Le mode de paiement utilisable actuellement est le paiement à la livraison.</p>
+  <div class="footer"><span>MiniSouq · Utilisateurs et usages</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <h2>3. Exigences fonctionnelles — état réel</h2>
+  <p>Priorités : <span class="status done">Présent dans le code</span> · <span class="status partial">Partiel / dépend d’une configuration</span> · <span class="status planned">À réaliser</span>.</p>
+  <table><thead><tr><th>ID</th><th>Exigence</th><th>État constaté</th></tr></thead><tbody>
+    <tr><td>FR-01</td><td>Inscription, connexion e-mail/mot de passe, réinitialisation du mot de passe.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-02</td><td>Connexion Google.</td><td><span class="status done">Présente, configurée et testée avec succès sur Android</span></td></tr>
+    <tr><td>FR-03</td><td>Catalogue, catégories, recherche par titre, tri et chargement progressif.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-04</td><td>Fiche produit : photos, description, prix, stock, tailles et avis.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-05</td><td>Favoris par utilisateur.</td><td><span class="status done">Présent, conservés localement sur l’appareil</span></td></tr>
+    <tr><td>FR-06</td><td>Panier persistant, quantité bornée par le stock, suppression d’un seul article.</td><td><span class="status done">Présent : corbeille par ligne et glissement pour supprimer</span></td></tr>
+    <tr><td>FR-07</td><td>Commande avec coordonnées de livraison et paiement à la livraison.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-08</td><td>Paiement en ligne CIB ou Edahabia sur un parcours sécurisé.</td><td><span class="status planned">Choix affichés mais désactivés ; aucun prestataire marchand intégré</span></td></tr>
+    <tr><td>FR-09</td><td>Création de commande avec vérification transactionnelle du stock et diminution des quantités.</td><td><span class="status done">Présent côté dépôt de données</span></td></tr>
+    <tr><td>FR-10</td><td>Historique, détail, statuts et annulation autorisée avec retour au stock.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-11</td><td>Administration des produits : ajout, modification, visibilité, photos, tailles, stock, suppression.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-12</td><td>Administration des commandes et tableau de ventes.</td><td><span class="status done">Présent</span></td></tr>
+    <tr><td>FR-13</td><td>Icônes propres aux catégories et onglet Ventes de navigation admin.</td><td><span class="status done">Présent dans le code actualisé</span></td></tr>
+    <tr><td>FR-14</td><td>Français, arabe, anglais, thème clair/sombre, avatar de profil.</td><td><span class="status done">Présent ; avatar utilise la photo Google ou une initiale</span></td></tr>
+    <tr><td>FR-15</td><td>Lecture hors ligne et conservation locale du panier.</td><td><span class="status partial">Cache Firestore + panier Hive ; commande et actions admin demandent le réseau</span></td></tr>
+  </tbody></table>
+  <div class="footer"><span>MiniSouq · Exigences fonctionnelles</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <h2>4. Règles de gestion et commandes</h2>
+  <div class="callout warn"><strong>Fonctions proposées mais non confirmées dans l’application :</strong> coupons, notifications push, suivi cartographique, édition complète du profil, modération indépendante des avis, administration des catégories et paiement par carte opérationnel.</div>
+  <h3>Règles vérifiées dans le code</h3>
+  <ol>
+    <li>Un article ne peut être ajouté ou commandé au-delà de son stock disponible ; la limite porte sur le total du produit, y compris ses différentes tailles.</li>
+    <li>Lors de la commande, le prix et le titre sont relus depuis Firestore et copiés dans les lignes de commande. Le total est calculé à partir de ces prix.</li>
+    <li>La vérification du stock, sa diminution et la création de la commande sont réunies dans une transaction Firestore.</li>
+    <li>En cas d’échec de commande, le panier est conservé. Il est vidé après une confirmation réussie.</li>
+    <li>Les lignes de commande gardent une copie du produit (titre, image, prix, quantité, taille) pour l’historique.</li>
+    <li>Le client peut annuler une commande en attente. L’administrateur peut annuler une commande en attente ou confirmée ; le stock est rétabli selon le code.</li>
+    <li>Les états suivent le parcours en attente → confirmée → expédiée → livrée. Les commandes annulées sont exclues du chiffre d’affaires.</li>
+    <li>Le prix est conservé en entier (centimes) et affiché en DZD.</li>
+  </ol>
+  <h3>Cycle de commande</h3>
+  <div class="flow"><div class="step">En attente</div><div class="arrow">→</div><div class="step">Confirmée</div><div class="arrow">→</div><div class="step">Expédiée</div><div class="arrow">→</div><div class="step">Livrée</div></div>
+  <p class="small">L’annulation est une issue séparée, autorisée selon le rôle et le statut. Une étiquette « payée en ligne » n’est jamais utilisée sans intégration d’un prestataire.</p>
+  <h3>Panier et stock</h3>
+  <div class="two">
+    <div class="box"><h3>Conservation</h3><p>Le panier est gardé localement avec Hive et synchronisé au mieux dans Firestore pour le compte connecté.</p></div>
+    <div class="box"><h3>Suppression ciblée</h3><p>La corbeille d’une ligne ou le glissement retire uniquement cette ligne ; les autres produits et le total recalculé restent dans le panier.</p></div>
+  </div>
+  <h3>Limites importantes</h3>
+  <div class="callout"><strong>Paiement.</strong> Les choix CIB et Edahabia de l’écran sont inactifs. Aucune donnée de carte ne doit être demandée ou conservée par MiniSouq. Leur activation nécessite un compte marchand, une passerelle approuvée et une intégration serveur sécurisée.</div>
+  <div class="callout warn"><strong>Renforcement avant production.</strong> Le code client réalise la transaction de stock, mais les règles Firestore doivent aussi empêcher un client modifié de créer une commande avec un total ou des quantités arbitraires. Une validation serveur (Cloud Function ou backend) est recommandée avant une vraie exploitation commerciale.</div>
+  <div class="footer"><span>MiniSouq · Règles de gestion</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <h2>5. Architecture technique et données</h2>
+  <div class="flow"><div class="step">Écrans Flutter<br><span class="small">Material 3</span></div><div class="arrow">→</div><div class="step">État applicatif<br><span class="small">Cubit / Bloc</span></div><div class="arrow">→</div><div class="step">Dépôts de données<br><span class="small">Repositories</span></div><div class="arrow">→</div><div class="step">Firebase + stockage local</div></div>
+  <div class="two">
+    <div class="box"><h3>Services distants</h3><ul><li>Firebase Authentication : comptes e-mail et Google.</li><li>Cloud Firestore : utilisateurs, catégories, produits, commandes, avis et copie du panier.</li><li>Firebase Storage : images de produits ajoutées par l’admin.</li></ul></div>
+    <div class="box"><h3>Stockage local</h3><ul><li>Hive : panier pour disponibilité rapide et hors ligne.</li><li>SharedPreferences : préférences d’affichage, langue, favoris et tri.</li><li>Cache Firestore : lecture des données déjà mises en cache par le SDK.</li></ul></div>
+  </div>
+  <h3>Principales collections Firestore</h3>
+  <table><thead><tr><th>Collection / document</th><th>Données principales</th><th>Usage</th></tr></thead><tbody>
+    <tr><td><span class="mono">users/{uid}</span></td><td>displayName, email, role</td><td>Profil et distinction client/admin.</td></tr>
+    <tr><td><span class="mono">categories/{id}</span></td><td>name, nameAr, order, isActive</td><td>Organisation et traduction des catégories.</td></tr>
+    <tr><td><span class="mono">products/{id}</span></td><td>title, description, price, categoryId, imageUrls, stock, tailles, visibilité, avis</td><td>Catalogue et stock.</td></tr>
+    <tr><td><span class="mono">products/{id}/reviews/{uid}</span></td><td>note, commentaire, auteur, date</td><td>Avis client associé au produit.</td></tr>
+    <tr><td><span class="mono">orders/{id}</span></td><td>userId, items copiés, total, adresse, téléphone, statut, paiement</td><td>Historique, traitement et ventes.</td></tr>
+    <tr><td><span class="mono">carts/{uid}/items/{id}</span></td><td>Produit, quantité, taille, prix au moment de l’ajout</td><td>Copie distante du panier.</td></tr>
+  </tbody></table>
+  <h3>Technologies visibles dans le projet</h3>
+  <p><span class="pill">Flutter / Dart</span><span class="pill">flutter_bloc</span><span class="pill">Firebase Auth</span><span class="pill">Firestore</span><span class="pill">Firebase Storage</span><span class="pill">Hive</span><span class="pill">SharedPreferences</span><span class="pill">Image Picker</span></p>
+  <p class="small">La documentation du cours propose une architecture en couches. Le projet contient bien des écrans, Cubits et dépôts distincts ; la description doit rester alignée sur le code effectivement disponible, sans présenter toutes les idées d’architecture proposées comme achevées.</p>
+  <div class="footer"><span>MiniSouq · Architecture et données</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <h2>6. Interfaces, qualité et sécurité</h2>
+  <h3>Écrans principaux</h3>
+  <div class="two">
+    <div class="box"><h3>Espace client</h3><ul><li>Accueil et catalogue avec recherche et tri.</li><li>Catégories illustrées par des icônes.</li><li>Détail produit, tailles, avis et ajout panier.</li><li>Favoris, panier avec retrait unitaire, commande et confirmation.</li><li>Commandes, profil, thème et langue.</li></ul></div>
+    <div class="box"><h3>Espace administrateur</h3><ul><li>Liste produits avec stock et visibilité.</li><li>Formulaire produit, images, catégorie et tailles.</li><li>Suppression avec confirmation.</li><li>Traitement des commandes.</li><li>Résumé des ventes, commandes et produits les plus vendus.</li></ul></div>
+  </div>
+  <h3>Exigences de qualité à préserver</h3>
+  <table><thead><tr><th>Dimension</th><th>Attente pour MiniSouq</th><th>État / vérification à faire</th></tr></thead><tbody>
+    <tr><td>Utilisabilité</td><td>Parcours lisible sur téléphone, erreurs compréhensibles, suppression ciblée.</td><td>À valider sur plusieurs tailles d’écran.</td></tr>
+    <tr><td>Internationalisation</td><td>Français, arabe (RTL) et anglais ; textes localisés.</td><td>Présente dans le code ; contrôler chaque écran.</td></tr>
+    <tr><td>Disponibilité</td><td>Afficher les données mises en cache et conserver le panier hors ligne.</td><td>Partielle ; la commande requiert une connexion.</td></tr>
+    <tr><td>Exactitude</td><td>Montant calculé avec les données produits et stock revérifié à l’achat.</td><td>Transaction de commande présente ; règles serveur à renforcer.</td></tr>
+    <tr><td>Sécurité</td><td>Rôle admin réservé, données de compte et commandes privées.</td><td>Règles Firestore présentes ; tests d’accès et contrôle serveur à réaliser.</td></tr>
+    <tr><td>Maintenabilité</td><td>Séparation interface, état et accès aux données.</td><td>Structure par fonctions avec Cubit et repositories.</td></tr>
+  </tbody></table>
+  <h3>Mesures de sécurité présentes</h3>
+  <ul><li>Les règles Firestore vérifient l’authentification et l’accès du propriétaire aux données personnelles.</li><li>Un utilisateur ne peut pas modifier lui-même son rôle selon la règle profil actuelle.</li><li>Les écritures administratives sur les produits et catégories sont restreintes à l’admin.</li><li>Les règles des avis limitent l’auteur et la note.</li><li>Les secrets de paiement ne doivent pas être placés dans l’application mobile.</li></ul>
+  <div class="callout warn">Les règles Firestore et les configurations Firebase doivent être testées dans le projet réellement déployé. Ne pas inclure de mot de passe, clé privée ou secret marchand dans les documents remis, le dépôt Git ou l’APK.</div>
+  <div class="footer"><span>MiniSouq · Interfaces et qualité</span><span>7</span></div>
+</section>
+
+<section class="page">
+  <h2>7. Vérification, livraison et présentation</h2>
+  <h3>Scénarios d’acceptation à exécuter</h3>
+  <table><thead><tr><th>Test</th><th>Action</th><th>Résultat attendu</th></tr></thead><tbody>
+    <tr><td>AT-01</td><td>Se connecter avec un compte client.</td><td>Accueil affiché avec navigation client ; aucun accès admin.</td></tr>
+    <tr><td>AT-02</td><td>Ajouter au panier un produit dont le stock est faible, puis dépasser la limite.</td><td>La quantité reste bornée au stock ; un message informe le client.</td></tr>
+    <tr><td>AT-03</td><td>Dans un panier de plusieurs produits, appuyer sur la corbeille d’une ligne.</td><td>Seul l’article choisi disparaît ; les autres restent et le total est recalculé.</td></tr>
+    <tr><td>AT-04</td><td>Commander avec paiement à la livraison.</td><td>Commande créée, stock diminué et commande visible dans l’historique/admin.</td></tr>
+    <tr><td>AT-05</td><td>Simuler un stock devenu insuffisant entre ajout au panier et validation.</td><td>Commande refusée, panier préservé, stock non négatif.</td></tr>
+    <tr><td>AT-06</td><td>Annuler une commande encore en attente.</td><td>Commande annulée et unités rendues au stock selon les règles.</td></tr>
+    <tr><td>AT-07</td><td>Changer la langue, le thème et observer un profil sans photo.</td><td>Préférences conservées ; avatar utilisant une initiale au lieu d’un « ? ».</td></tr>
+    <tr><td>AT-08</td><td>Sélectionner CIB ou Edahabia.</td><td>La commande reste bloquée tant qu’aucun prestataire sécurisé n’est intégré.</td></tr>
+  </tbody></table>
+  <p class="small"><strong>État des vérifications :</strong> les scénarios ci-dessus constituent le plan de recette. Les tests automatisés présents dans le dépôt n’ont pas été lancés pour la rédaction de ce cahier des charges ; aucun résultat de test ou de compilation n’est revendiqué ici.</p>
+  <h3>Livrables de fin de projet</h3>
+  <ul><li>Code source Flutter et configuration Firebase sans secrets privés.</li><li>APK Android de release généré depuis la version présentée.</li><li>Cahier des charges actualisé, captures d’écran, fiche de tests et preuves de démonstration.</li><li>Comptes de démonstration client et admin, transmis séparément et de manière sûre.</li></ul>
+  <h3>Trame proposée pour l’exposé (7 minutes)</h3>
+  <div class="presentation"><ol>
+    <li><strong>Contexte et besoin (45 s)</strong> — petite boutique, catalogue mobile et gestion des commandes.</li>
+    <li><strong>Objectifs et utilisateurs (45 s)</strong> — client et administrateur.</li>
+    <li><strong>Architecture (60 s)</strong> — Flutter, Cubit, Firebase, stockage local.</li>
+    <li><strong>Démonstration client (2 min)</strong> — catégorie, recherche, taille du hoodie, panier, retrait d’un seul article, commande.</li>
+    <li><strong>Démonstration admin (1 min 30)</strong> — stock/produit, commande, tableau de ventes.</li>
+    <li><strong>Qualité, limites et perspectives (60 s)</strong> — stock transactionnel, trois langues, sécurité, paiement bancaire à intégrer.</li>
+  </ol></div>
+  <div class="callout info"><strong>Conseil pour la soutenance :</strong> préciser que le paiement en ligne est une évolution future, que l’application utilise actuellement le paiement à la livraison et que les fonctions doivent être validées sur l’APK remis.</div>
+  <div class="footer"><span>MiniSouq · Recette et présentation</span><span>8</span></div>
+</section>
+</body>
+</html>

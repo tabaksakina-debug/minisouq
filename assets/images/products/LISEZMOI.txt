@@ -1,0 +1,4 @@
+Dossier des images de l'appli.
+- hero.jpg            : grande photo du bandeau d'accueil (facultative)
+- products/p_001.jpg ... p_009.jpg : photos des produits de démonstration
+Voir GUIDE_PHOTOS.txt a la racine du zip.

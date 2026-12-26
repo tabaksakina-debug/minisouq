@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------ Fonctions
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Le rôle est lu dans users/{uid}.role (jamais modifiable par le client).
+    function isAdmin() {
+      return signedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // ---------------------------------------------------------------- Users
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      // À l'inscription, on ne peut se créer que comme "customer".
+      allow create: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == 'customer';
+      // On peut modifier son profil, mais pas son rôle.
+      allow update: if signedIn() && request.auth.uid == uid
+                    && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    // ----------------------------------------------------------- Catégories
+    match /categories/{id} {
+      allow read: if signedIn();
+      allow write: if isAdmin();
+    }
+
+    // --------------------------------------------------------------- Produits
+    match /products/{pid} {
+      allow read: if signedIn();
+      allow create, delete: if isAdmin();
+      // Admin : tout. Client : uniquement stock (commande / annulation)
+      // et note moyenne (avis), avec des valeurs valides.
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['stock', 'ratingAvg', 'ratingCount'])
+        && request.resource.data.stock is int
+        && request.resource.data.stock >= 0
+        && request.resource.data.ratingAvg >= 0
+        && request.resource.data.ratingAvg <= 5
+      );
+
+      // Avis : un par client (id du document = uid du client).
+      match /reviews/{uid} {
+        allow read: if signedIn();
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && request.resource.data.userId == uid
+          && request.resource.data.rating is int
+          && request.resource.data.rating >= 1
+          && request.resource.data.rating <= 5
+          && request.resource.data.comment is string
+          && request.resource.data.comment.size() <= 500;
+        allow delete: if isAdmin();
+      }
+    }
+
+    // -------------------------------------------------------------- Commandes
+    match /orders/{oid} {
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'pending';
+      // Admin : change le statut. Client : seulement pending -> cancelled.
+      allow update: if isAdmin() || (
+        signedIn()
+        && resource.data.userId == request.auth.uid
+        && resource.data.status == 'pending'
+        && request.resource.data.status == 'cancelled'
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['status', 'updatedAt'])
+      );
+      allow delete: if false;
+    }
+
+    // ----------------------------------------------------------------- Panier
+    match /carts/{uid}/items/{itemId} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}
